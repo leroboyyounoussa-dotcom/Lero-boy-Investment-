@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Publie gratuitement ton annonce sur LERO BOY Younoussa Investment."
+  >
+
+  <title>Publier une annonce | LERO BOY Investment</title>
+
+  <link rel="stylesheet" href="/style.css">
+  <script src="/publier.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="logo" href="/">LERO BOY <span>Investment</span></a>
+
+    <nav aria-label="Navigation principale">
+      <a href="/">Accueil</a>
+      <a href="/acheter.html">Acheter</a>
+      <a href="/profil.html">Mon profil</a>
+    </nav>
+  </header>
+
+  <main class="auth-container">
+    <section class="auth-card">
+      <h1>Publier un produit</h1>
+
+      <p>
+        Publie ton annonce gratuitement.
+        Aucun abonnement ni commission.
+      </p>
+
+      <form id="publish-form">
+        <div class="form-group">
+          <label for="product-name">Nom du produit</label>
+          <input
+            type="text"
+            id="product-name"
+            name="name"
+            placeholder="Exemple : Samsung Galaxy"
+            minlength="2"
+            maxlength="120"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="category">Catégorie</label>
+
+          <select id="category" name="category" required>
+            <option value="">Choisir une catégorie</option>
+            <option value="Téléphones">Téléphones</option>
+            <option value="Vêtements">Vêtements</option>
+            <option value="Chaussures">Chaussures</option>
+            <option value="Voitures">Voitures</option>
+            <option value="Motos">Motos</option>
+            <option value="Électronique">Électronique</option>
+            <option value="Maisons">Maisons</option>
+            <option value="Terrains">Terrains</option>
+            <option value="Alimentation">Alimentation</option>
+            <option value="Animaux">Animaux</option>
+            <option value="Élevage">Élevage</option>
+            <option value="Meubles">Meubles</option>
+            <option value="Beauté">Beauté</option>
+            <option value="Accessoires">Accessoires</option>
+            <option value="Autres">Autres</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="price">Prix en FCFA</label>
+          <input
+            type="number"
+            id="price"
+            name="price"
+            min="0"
+            max="100000000000"
+            step="1"
+            placeholder="Exemple : 50000"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea
+            id="description"
+            name="description"
+            rows="5"
+            minlength="5"
+            maxlength="3000"
+            placeholder="Décris ton produit..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="image-url">Lien HTTPS de la photo</label>
+          <input
+            type="url"
+            id="image-url"
+            name="imageUrl"
+            placeholder="https://exemple.com/photo.jpg"
+            required
+          >
+          <small>
+            Pour cette première version, utilise un lien HTTPS
+            vers une image accessible publiquement.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="whatsapp">Numéro WhatsApp du vendeur</label>
+          <input
+            type="tel"
+            id="whatsapp"
+            name="whatsapp"
+            placeholder="+227..."
+            maxlength="25"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Numéro de téléphone</label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="+227..."
+            maxlength="25"
+          >
+        </div>
+
+        <button type="submit" id="publish-button">
+          Publier mon annonce
+        </button>
+
+        <p id="publish-message" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="auth-footer">
+        <a href="/profil.html">Retour à mon profil</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      © <span id="year"></span>
+      LERO BOY Younoussa Investment.
+    </p>
+  </footer>
+</body>
+</html>
