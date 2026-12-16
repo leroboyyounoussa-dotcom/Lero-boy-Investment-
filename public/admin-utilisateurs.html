@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <title>Gestion des utilisateurs | LERO BOY Investment</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .admin-container {
+      width: min(1100px, 94%);
+      margin: 35px auto;
+    }
+    .admin-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+    .admin-heading h1 { margin: 0; }
+    .admin-panel {
+      background: #1b1b1b;
+      border: 1px solid #333;
+      border-radius: 14px;
+      padding: 20px;
+      overflow-x: auto;
+    }
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 650px;
+    }
+    .admin-table th,
+    .admin-table td {
+      padding: 13px;
+      border-bottom: 1px solid #333;
+      text-align: left;
+    }
+    .admin-table th { color: #ff8a00; }
+    .status-active { color: #55d98b; }
+    .status-blocked { color: #ff6868; }
+    .admin-button {
+      border: 0;
+      border-radius: 7px;
+      padding: 9px 13px;
+      cursor: pointer;
+      font-weight: bold;
+      background: #ff8a00;
+      color: #111;
+    }
+    .admin-button.danger {
+      background: #b83232;
+      color: white;
+    }
+    .message {
+      margin: 15px 0;
+      color: #ffb347;
+    }
+    .back-link {
+      color: #ff8a00;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a class="logo" href="/">LERO BOY <span>Investment</span></a>
+      <a class="back-link" href="/admin-dashboard.html">← Administration</a>
+    </div>
+  </header>
+
+  <main class="admin-container">
+    <div class="admin-heading">
+      <div>
+        <h1>Gestion des utilisateurs</h1>
+        <p>Consulter et gérer les comptes inscrits.</p>
+      </div>
+      <button class="admin-button" id="refreshBtn" type="button">
+        Actualiser
+      </button>
+    </div>
+
+    <p id="message" class="message" role="status" aria-live="polite">
+      Chargement des utilisateurs...
+    </p>
+
+    <section class="admin-panel">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>WhatsApp</th>
+            <th>Statut</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="usersTable">
+          <tr>
+            <td colspan="5">Chargement...</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/admin-utilisateurs.js" defer></script>
+</body>
+</html>
