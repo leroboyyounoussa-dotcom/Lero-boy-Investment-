@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>Tableau de bord | LERO BOY Investment</title>
+
+  <link rel="stylesheet" href="/style.css">
+  <script src="/admin-dashboard.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="logo" href="/">LERO BOY <span>Investment</span></a>
+
+    <nav>
+      <a href="/">Voir le site</a>
+      <button type="button" id="admin-logout">
+        Déconnexion
+      </button>
+    </nav>
+  </header>
+
+  <main class="page-container">
+    <section class="page-heading">
+      <h1>Administration</h1>
+      <p>
+        Bienvenue dans le panneau de contrôle
+        de LERO BOY Younoussa Investment.
+      </p>
+    </section>
+
+    <section class="admin-statistics">
+      <h2>Statistiques</h2>
+
+      <div class="admin-stats-grid">
+        <article class="admin-stat-card">
+          <h3>Utilisateurs</h3>
+          <p id="total-users">-</p>
+        </article>
+
+        <article class="admin-stat-card">
+          <h3>Annonces</h3>
+          <p id="total-products">-</p>
+        </article>
+
+        <article class="admin-stat-card">
+          <h3>Annonces en attente</h3>
+          <p id="pending-products">-</p>
+        </article>
+
+        <article class="admin-stat-card">
+          <h3>Signalements</h3>
+          <p id="total-reports">-</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="admin-section">
+      <h2>Gestion de la plateforme</h2>
+
+      <div class="admin-menu">
+        <a href="/admin-utilisateurs.html">
+          Gestion des utilisateurs
+        </a>
+
+        <a href="/admin-produits.html">
+          Gestion des annonces
+        </a>
+
+        <a href="/admin-categories.html">
+          Gestion des catégories
+        </a>
+
+        <a href="/admin-signalements.html">
+          Gestion des signalements
+        </a>
+
+        <a href="/admin-parametres.html">
+          Paramètres du site
+        </a>
+      </div>
+    </section>
+
+    <p id="admin-dashboard-message" role="status" aria-live="polite"></p>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      © <span id="year"></span>
+      LERO BOY Younoussa Investment.
+    </p>
+    <p>Administration sécurisée.</p>
+  </footer>
+</body>
+</html>
