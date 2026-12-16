@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="robots"
+    content="noindex, nofollow"
+  >
+
+  <title>Administration | LERO BOY Investment</title>
+
+  <link rel="stylesheet" href="/style.css">
+  <script src="/admin.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="logo" href="/">LERO BOY <span>Investment</span></a>
+    <nav>
+      <a href="/">Retour au site</a>
+    </nav>
+  </header>
+
+  <main class="auth-container">
+    <section class="auth-card">
+      <h1>Administration</h1>
+
+      <p>
+        Accès réservé à l'administrateur autorisé
+        de LERO BOY Younoussa Investment.
+      </p>
+
+      <form id="admin-login-form">
+        <div class="form-group">
+          <label for="admin-email">Adresse Gmail administrateur</label>
+
+          <input
+            type="email"
+            id="admin-email"
+            name="email"
+            placeholder="Adresse Gmail autorisée"
+            autocomplete="username"
+            maxlength="254"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="admin-password">Mot de passe administrateur</label>
+
+          <input
+            type="password"
+            id="admin-password"
+            name="password"
+            placeholder="Mot de passe"
+            autocomplete="current-password"
+            maxlength="128"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="admin-key">Clé d'administration</label>
+
+          <input
+            type="password"
+            id="admin-key"
+            name="adminKey"
+            placeholder="Clé secrète"
+            autocomplete="off"
+            maxlength="256"
+            required
+          >
+        </div>
+
+        <button type="submit" id="admin-login-button">
+          Accéder à l'administration
+        </button>
+
+        <p
+          id="admin-login-message"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </form>
+
+      <p class="auth-footer">
+        Cette interface ne donne aucun droit d'administration
+        sans validation du serveur.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      © <span id="year"></span>
+      LERO BOY Younoussa Investment.
+    </p>
+    <p>Accès sécurisé.</p>
+  </footer>
+</body>
+</html>
