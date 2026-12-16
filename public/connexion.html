@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Connecte-toi à ton compte LERO BOY Younoussa Investment."
+  >
+
+  <title>Connexion | LERO BOY Younoussa Investment</title>
+
+  <link rel="stylesheet" href="/style.css">
+  <script src="/connexion.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="logo" href="/">LERO BOY <span>Investment</span></a>
+
+    <nav aria-label="Navigation principale">
+      <a href="/">Accueil</a>
+      <a href="/inscription.html">Créer un compte</a>
+    </nav>
+  </header>
+
+  <main class="auth-container">
+    <section class="auth-card">
+      <h1>Bienvenue !</h1>
+
+      <p>
+        Connecte-toi pour acheter et publier des annonces
+        sur LERO BOY Younoussa Investment.
+      </p>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="email">Adresse Gmail</label>
+
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="exemple@gmail.com"
+            autocomplete="username"
+            maxlength="254"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password">Code de sécurité</label>
+
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Ton code de sécurité"
+            autocomplete="current-password"
+            maxlength="128"
+            required
+          >
+        </div>
+
+        <button type="submit" id="login-button">
+          Se connecter
+        </button>
+
+        <p id="login-message" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="auth-footer">
+        Tu n'as pas encore de compte ?
+        <a href="/inscription.html">Créer un compte gratuitement</a>.
+      </p>
+
+      <p class="auth-footer">
+        <a href="/">Retour à l'accueil</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      © <span id="year"></span>
+      LERO BOY Younoussa Investment.
+    </p>
+  </footer>
+</body>
+</html>
