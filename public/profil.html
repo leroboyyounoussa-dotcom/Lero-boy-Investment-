@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Ton espace personnel sur LERO BOY Younoussa Investment."
+  >
+
+  <title>Mon profil | LERO BOY Younoussa Investment</title>
+
+  <link rel="stylesheet" href="/style.css">
+  <script src="/profil.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="logo" href="/">LERO BOY <span>Investment</span></a>
+
+    <nav aria-label="Navigation principale">
+      <a href="/">Accueil</a>
+      <a href="/acheter.html">Acheter</a>
+      <a href="/publier.html">Publier une annonce</a>
+    </nav>
+  </header>
+
+  <main class="auth-container">
+    <section class="auth-card profile-card">
+      <h1>Mon espace personnel</h1>
+
+      <p>Bienvenue sur ton compte LERO BOY Investment.</p>
+
+      <div id="profile-loading" role="status">
+        Chargement de ton profil...
+      </div>
+
+      <div id="profile-content" hidden>
+        <div class="profile-information">
+          <h2>Mes informations</h2>
+
+          <p>
+            <strong>Nom complet :</strong>
+            <span id="profile-name">-</span>
+          </p>
+
+          <p>
+            <strong>Adresse Gmail :</strong>
+            <span id="profile-email">-</span>
+          </p>
+
+          <p>
+            <strong>WhatsApp :</strong>
+            <span id="profile-whatsapp">-</span>
+          </p>
+        </div>
+
+        <div class="profile-actions">
+          <a class="button" href="/publier.html">
+            Publier une annonce
+          </a>
+
+          <a class="button" href="/mes-annonces.html">
+            Mes annonces
+          </a>
+
+          <a class="button" href="/">
+            Retour à l'accueil
+          </a>
+
+          <button type="button" id="logout-button">
+            Se déconnecter
+          </button>
+        </div>
+      </div>
+
+      <p id="profile-message" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      © <span id="year"></span>
+      LERO BOY Younoussa Investment.
+    </p>
+    <p>Achetez et vendez tout au Niger !</p>
+  </footer>
+</body>
+</html>
