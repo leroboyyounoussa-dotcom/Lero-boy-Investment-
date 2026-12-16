@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Gère tes annonces sur LERO BOY Younoussa Investment."
+  >
+
+  <title>Mes annonces | LERO BOY Investment</title>
+
+  <link rel="stylesheet" href="/style.css">
+  <script src="/mes-annonces.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="logo" href="/">LERO BOY <span>Investment</span></a>
+
+    <nav aria-label="Navigation principale">
+      <a href="/">Accueil</a>
+      <a href="/acheter.html">Acheter</a>
+      <a href="/publier.html">Publier</a>
+      <a href="/profil.html">Mon profil</a>
+    </nav>
+  </header>
+
+  <main class="page-container">
+    <section class="page-heading">
+      <h1>Mes annonces</h1>
+
+      <p>
+        Consulte et gère les produits que tu as publiés.
+      </p>
+
+      <a class="button" href="/publier.html">
+        + Publier un produit
+      </a>
+    </section>
+
+    <section class="products-section">
+      <h2>Mes produits publiés</h2>
+
+      <div
+        id="my-products-grid"
+        class="product-grid"
+        aria-live="polite"
+      >
+        <p>Chargement de tes annonces...</p>
+      </div>
+    </section>
+
+    <p id="my-products-message" role="status" aria-live="polite"></p>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      © <span id="year"></span>
+      LERO BOY Younoussa Investment.
+    </p>
+  </footer>
+</body>
+</html>
