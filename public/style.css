@@ -480,10 +480,321 @@ a {
   color: #999999;
 }
 
+/* Secondary pages */
+
+.site-header {
+  min-height: 78px;
+  padding: 12px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: var(--black);
+  color: var(--white);
+}
+
+.site-header nav,
+.header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.header .container {
+  width: 100%;
+}
+
+.site-header nav a,
+.header .container a {
+  color: #eeeeee;
+}
+
+.site-header nav a:hover,
+.header .container a:hover {
+  color: var(--orange);
+}
+
+.logo {
+  color: var(--white);
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: var(--orange);
+}
+
+.page-container,
+.auth-container {
+  width: min(1100px, 90%);
+  margin: 40px auto;
+}
+
+.auth-container {
+  max-width: 640px;
+}
+
+.page-heading {
+  margin-bottom: 30px;
+}
+
+.page-heading h1,
+.auth-card h1 {
+  margin-bottom: 10px;
+  font-size: clamp(26px, 4vw, 36px);
+}
+
+.page-heading p,
+.auth-card > p {
+  color: var(--gray);
+}
+
+.auth-card,
+.admin-section,
+.admin-stat-card {
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.auth-card {
+  box-shadow: 0 12px 32px #0000000d;
+}
+
+.auth-card > p {
+  margin-bottom: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 18px 0;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea,
+.category-form input,
+.search-row input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 13px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--white);
+  color: var(--black);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-group small {
+  color: var(--gray);
+  font-size: 12px;
+}
+
+.terms-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 18px 0;
+}
+
+.auth-card button,
+.category-form button,
+.search-row button,
+.admin-section button {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--orange);
+  color: var(--black);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+
+.auth-card form > button {
+  width: 100%;
+}
+
+.auth-footer {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.auth-footer a,
+.button {
+  color: #b65300;
+  font-weight: 700;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--orange);
+  border-radius: 7px;
+}
+
+.profile-information,
+.profile-actions {
+  margin-top: 24px;
+}
+
+.profile-information h2 {
+  margin-bottom: 12px;
+}
+
+.profile-information p {
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.profile-actions button {
+  width: auto;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+}
+
+.search-section form > label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.product-info {
+  padding: 15px;
+}
+
+.product-seller,
+.product-status {
+  color: var(--gray);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.empty-message {
+  grid-column: 1 / -1;
+  color: var(--gray);
+}
+
+.site-footer {
+  padding: 30px 6%;
+  background: var(--black);
+  color: var(--white);
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 5px 0;
+  color: #cccccc;
+}
+
+.admin-statistics,
+.admin-section {
+  margin: 25px 0;
+}
+
+.admin-statistics h2,
+.admin-section h2 {
+  margin-bottom: 16px;
+}
+
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.admin-stat-card h3 {
+  color: var(--gray);
+  font-size: 14px;
+}
+
+.admin-stat-card p {
+  margin-top: 8px;
+  color: var(--orange);
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.admin-menu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.admin-menu a,
+.admin-menu span {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.admin-menu a:hover {
+  border-color: var(--orange);
+  background: #fff8f1;
+}
+
+.admin-menu span[aria-disabled="true"] {
+  color: var(--gray);
+}
+
+.category-form {
+  max-width: 650px;
+}
+
+.category-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.category-list li {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
 /* RESPONSIVE */
 
 @media (max-width: 900px) {
   .header {
+    padding: 12px 4%;
+  }
+
+  .site-header {
     padding: 12px 4%;
   }
 
@@ -502,6 +813,14 @@ a {
   .products-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 600px) {
@@ -518,6 +837,23 @@ a {
 
   .nav a {
     white-space: nowrap;
+  }
+
+  .site-header {
+    flex-wrap: wrap;
+  }
+
+  .site-header nav {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding: 8px 0;
+  }
+
+  .header .container {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .account-btn {
@@ -608,5 +944,46 @@ a {
   .search-box button {
     padding: 10px;
     font-size: 12px;
+  }
+
+  .page-container,
+  .auth-container {
+    width: 92%;
+    margin: 25px auto;
+  }
+
+  .auth-card,
+  .admin-section {
+    padding: 18px;
+  }
+
+  .search-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .search-row button {
+    width: 100%;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .admin-stats-grid,
+  .admin-menu,
+  .category-list {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .profile-actions .button,
+  .profile-actions button {
+    width: 100%;
   }
 }

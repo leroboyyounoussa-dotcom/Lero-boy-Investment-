@@ -98,13 +98,14 @@ async function toggleUser(userId, block) {
 
   try {
     const response = await fetch(
-      `/api/admin/users/${encodeURIComponent(userId)}/${block ? "block" : "unblock"}`,
+      `/api/admin/users/${encodeURIComponent(userId)}/block`,
       {
         method: "PATCH",
         credentials: "same-origin",
         headers: {
           "Content-Type": "application/json"
-        }
+        },
+        body: JSON.stringify({ blocked: block })
       }
     );
 

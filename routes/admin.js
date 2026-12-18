@@ -284,6 +284,21 @@ router.patch("/products/:id/status", requireAdmin, async (req, res) => {
   });
 });
 
+// Lister les catégories
+router.get("/categories", requireAdmin, async (req, res) => {
+  try {
+    const result = await pool.query(
+      "SELECT id, name FROM categories ORDER BY name ASC"
+    );
+
+    res.json({ categories: result.rows });
+  } catch (error) {
+    res.status(500).json({
+      error: "Impossible de charger les catégories."
+    });
+  }
+});
+
 // Modifier les catégories
 router.post("/categories", requireAdmin, async (req, res) => {
   const name = String(req.body.name || "").trim();
