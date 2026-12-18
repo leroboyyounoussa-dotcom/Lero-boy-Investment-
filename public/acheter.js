@@ -88,6 +88,39 @@ function createProductCard(product) {
     actions.appendChild(call);
   }
 
+  const report = createElement("button", "call-btn", "Signaler");
+  report.type = "button";
+  report.addEventListener("click", async () => {
+    const reason = window.prompt("Pourquoi signales-tu cette annonce ?");
+
+    if (!reason || !reason.trim()) return;
+
+    try {
+      const response = await fetch(
+        "/api/products/" + encodeURIComponent(product.id) + "/report",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          credentials: "same-origin",
+          body: JSON.stringify({ reason: reason.trim() })
+        }
+      );
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "Signalement impossible.");
+      }
+
+      window.alert(result.message);
+    } catch (error) {
+      window.alert(error.message);
+    }
+  });
+  actions.appendChild(report);
+
   content.appendChild(actions);
   card.append(image, content);
   return card;

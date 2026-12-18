@@ -395,7 +395,8 @@ a {
   gap: 7px;
 }
 
-.product-actions a {
+.product-actions a,
+.product-actions button {
   flex: 1;
   min-height: 44px;
   display: grid;
@@ -404,6 +405,8 @@ a {
   border-radius: 6px;
   font-size: 11px;
   font-weight: 800;
+  border: 0;
+  cursor: pointer;
 }
 
 .whatsapp-btn {

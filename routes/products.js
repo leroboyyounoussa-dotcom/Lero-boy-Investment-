@@ -1,6 +1,7 @@
 
 const express = require("express");
 const { Pool } = require("pg");
+const rateLimit = require("express-rate-limit");
 
 const router = express.Router();
 
@@ -19,6 +20,12 @@ function requireUser(req, res, next) {
   }
   next();
 }
+
+const reportLimit = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 5,
+  message: { error: "Trop de signalements. Réessaie plus tard." }
+});
 
 // Afficher les produits publics
 router.get("/", async (req, res) => {
@@ -196,6 +203,55 @@ router.get("/categories", async (req, res) => {
   } catch (error) {
     res.status(500).json({
       error: "Impossible de charger les catégories."
+    });
+  }
+});
+
+router.post("/:id/report", requireUser, reportLimit, async (req, res) => {
+  const productId = Number(req.params.id);
+  const reason = String(req.body.reason || "").trim();
+
+  if (!Number.isSafeInteger(productId) || productId <= 0 ||
+      !reason || reason.length > 1000) {
+    return res.status(400).json({
+      error: "Identifiant ou motif de signalement invalide."
+    });
+  }
+
+  try {
+    const productResult = await pool.query(
+      `SELECT user_id
+       FROM products
+       WHERE id = $1 AND status = 'published'`,
+      [productId]
+    );
+
+    if (!productResult.rows.length) {
+      return res.status(404).json({
+        error: "Annonce introuvable."
+      });
+    }
+
+    if (String(productResult.rows[0].user_id) ===
+        String(req.session.userId)) {
+      return res.status(400).json({
+        error: "Tu ne peux pas signaler ta propre annonce."
+      });
+    }
+
+    await pool.query(
+      `INSERT INTO reports (reporter_id, product_id, reason)
+       VALUES ($1, $2, $3)`,
+      [req.session.userId, productId, reason]
+    );
+
+    res.status(201).json({
+      message: "Signalement envoyé à l'administrateur."
+    });
+  } catch (error) {
+    console.error("Report error:", error.message);
+    res.status(500).json({
+      error: "Impossible d'envoyer le signalement."
     });
   }
 });

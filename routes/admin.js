@@ -337,13 +337,67 @@ router.post("/categories", requireAdmin, async (req, res) => {
 
 // Voir les signalements
 router.get("/reports", requireAdmin, async (req, res) => {
-  const result = await pool.query(
-    `SELECT * FROM reports
-     ORDER BY created_at DESC
-     LIMIT 500`
-  );
+  try {
+    const result = await pool.query(
+      `SELECT r.id, r.reason, r.status, r.created_at,
+              reporter.full_name AS reporter_name,
+              reporter.email AS reporter_email,
+              p.id AS product_id, p.name AS product_name,
+              seller.id AS seller_id,
+              seller.full_name AS seller_name,
+              seller.email AS seller_email,
+              seller.is_blocked AS seller_is_blocked
+       FROM reports r
+       LEFT JOIN users reporter ON reporter.id = r.reporter_id
+       LEFT JOIN products p ON p.id = r.product_id
+       LEFT JOIN users seller ON seller.id = p.user_id
+       ORDER BY r.created_at DESC
+       LIMIT 500`
+    );
 
-  res.json({ reports: result.rows });
+    res.json({ reports: result.rows });
+  } catch (error) {
+    res.status(500).json({
+      error: "Impossible de charger les signalements."
+    });
+  }
+});
+
+router.patch("/reports/:id/status", requireAdmin, async (req, res) => {
+  const id = Number(req.params.id);
+  const { status } = req.body;
+
+  if (!Number.isSafeInteger(id) || id <= 0 ||
+      !["pending", "resolved", "rejected"].includes(status)) {
+    return res.status(400).json({
+      error: "Paramètres invalides."
+    });
+  }
+
+  try {
+    const result = await pool.query(
+      `UPDATE reports
+       SET status = $1
+       WHERE id = $2
+       RETURNING id, status`,
+      [status, id]
+    );
+
+    if (!result.rows.length) {
+      return res.status(404).json({
+        error: "Signalement introuvable."
+      });
+    }
+
+    res.json({
+      message: "Statut du signalement mis à jour.",
+      report: result.rows[0]
+    });
+  } catch (error) {
+    res.status(500).json({
+      error: "Impossible de mettre à jour le signalement."
+    });
+  }
 });
 
 // Modifier les paramètres du site
