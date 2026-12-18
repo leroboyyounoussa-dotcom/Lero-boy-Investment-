@@ -65,6 +65,7 @@ router.post("/", requireUser, async (req, res) => {
       imageUrl,
       price,
       description,
+      category,
       categoryId,
       whatsapp,
       phone
@@ -113,6 +114,26 @@ router.post("/", requireUser, async (req, res) => {
       });
     }
 
+    let resolvedCategoryId =
+      categoryId === undefined || categoryId === null
+        ? null
+        : Number(categoryId);
+
+    if (category) {
+      const categoryResult = await pool.query(
+        "SELECT id FROM categories WHERE name = $1",
+        [String(category).trim()]
+      );
+
+      if (!categoryResult.rows.length) {
+        return res.status(400).json({
+          error: "Catégorie introuvable."
+        });
+      }
+
+      resolvedCategoryId = categoryResult.rows[0].id;
+    }
+
     const result = await pool.query(
       `INSERT INTO products
        (user_id, category_id, name, image_url,
@@ -121,7 +142,7 @@ router.post("/", requireUser, async (req, res) => {
        RETURNING *`,
       [
         req.session.userId,
-        categoryId ? Number(categoryId) : null,
+        resolvedCategoryId,
         String(name).trim(),
         imageUrl,
         amount,
@@ -160,6 +181,21 @@ router.get("/my", requireUser, async (req, res) => {
   } catch (error) {
     res.status(500).json({
       error: "Impossible de charger tes annonces."
+    });
+  }
+});
+
+// Catégories disponibles pour les formulaires publics
+router.get("/categories", async (req, res) => {
+  try {
+    const result = await pool.query(
+      "SELECT id, name FROM categories ORDER BY name ASC"
+    );
+
+    res.json({ categories: result.rows });
+  } catch (error) {
+    res.status(500).json({
+      error: "Impossible de charger les catégories."
     });
   }
 });

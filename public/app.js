@@ -3,9 +3,9 @@
 
 const API = "/api";
 
-const productGrid = document.getElementById("product-grid");
-const searchInput = document.getElementById("search-input");
-const searchForm = document.getElementById("search-form");
+const productGrid = document.getElementById("productsGrid");
+const searchInput = document.getElementById("searchInput");
+const searchForm = document.getElementById("searchForm");
 const yearElement = document.getElementById("year");
 
 if (yearElement) {
@@ -52,18 +52,16 @@ function createProductCard(product) {
   image.className = "product-image";
   image.alt = String(product.name || "Produit");
 
-  image.src = safeImageUrl(product.image_url) ||
-    "https://placehold.co/600x400/171717/ffffff?text=LERO+BOY";
+  image.src = safeImageUrl(product.image_url) || "/placeholder.svg";
 
   image.loading = "lazy";
 
   image.onerror = () => {
     image.onerror = null;
-    image.src =
-      "https://placehold.co/600x400/171717/ffffff?text=LERO+BOY";
+    image.src = "/placeholder.svg";
   };
 
-  const content = createElement("div", "product-content");
+  const content = createElement("div", "product-info");
 
   const name = createElement(
     "h3",
@@ -96,7 +94,7 @@ function createProductCard(product) {
   const whatsappNumber = phoneDigits(product.whatsapp);
 
   if (whatsappNumber) {
-    const whatsapp = createElement("a", "whatsapp-button", "WhatsApp");
+    const whatsapp = createElement("a", "whatsapp-btn", "WhatsApp");
 
     whatsapp.href =
       "https://wa.me/" + whatsappNumber +
@@ -115,7 +113,7 @@ function createProductCard(product) {
     const phone = phoneDigits(product.phone);
 
     if (phone) {
-      const call = createElement("a", "call-button", "Appeler");
+      const call = createElement("a", "call-btn", "Appeler");
       call.href = "tel:+" + phone;
       actions.appendChild(call);
     }

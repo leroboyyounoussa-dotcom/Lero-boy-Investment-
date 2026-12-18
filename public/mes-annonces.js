@@ -42,13 +42,11 @@ function createCard(product) {
   image.className = "product-image";
   image.alt = product.name || "Produit";
   image.loading = "lazy";
-  image.src = safeImage(product.image_url) ||
-    "https://placehold.co/600x400/171717/ffffff?text=LERO+BOY";
+  image.src = safeImage(product.image_url) || "/placeholder.svg";
 
   image.onerror = () => {
     image.onerror = null;
-    image.src =
-      "https://placehold.co/600x400/171717/ffffff?text=LERO+BOY";
+    image.src = "/placeholder.svg";
   };
 
   const details = element("div", "product-content");

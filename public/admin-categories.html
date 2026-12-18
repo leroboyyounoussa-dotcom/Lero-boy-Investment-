@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#111111">
+  <title>Gestion des catégories | LERO BOY Investment</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/admin-categories.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/">LERO BOY <span>Investment</span></a>
+    <nav aria-label="Navigation principale">
+      <a href="/admin-dashboard.html">Administration</a>
+      <a href="/">Retour au site</a>
+    </nav>
+  </header>
+
+  <main class="page-container">
+    <section class="page-heading">
+      <h1>Gestion des catégories</h1>
+      <p>Consulter et gérer les catégories de produits.</p>
+    </section>
+
+    <section class="admin-section">
+      <h2>Ajouter une catégorie</h2>
+      <form id="category-form" class="category-form">
+        <label for="category-name">Nom de la catégorie</label>
+        <div class="search-row">
+          <input
+            type="text"
+            id="category-name"
+            name="name"
+            maxlength="100"
+            required
+          >
+          <button type="submit" id="category-submit">Ajouter</button>
+        </div>
+      </form>
+      <p id="category-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="admin-section">
+      <h2>Catégories de produits</h2>
+      <ul id="category-list" class="category-list" aria-live="polite">
+        <li>Chargement des catégories...</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> LERO BOY Younoussa Investment.</p>
+  </footer>
+</body>
+</html>

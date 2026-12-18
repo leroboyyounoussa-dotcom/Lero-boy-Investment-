@@ -66,7 +66,8 @@ async function loadDashboard() {
 
     setStat(
       "total-reports",
-      stats.totalReports ?? stats.total_reports ?? stats.reports
+      stats.totalReports ?? stats.total_reports ??
+        stats.pendingReports ?? stats.reports
     );
 
     showMessage("Statistiques chargées.", true);
@@ -84,7 +85,7 @@ if (logoutButton) {
     logoutButton.disabled = true;
 
     try {
-      const response = await fetch("/api/auth/logout", {
+      const response = await fetch("/api/admin/logout", {
         method: "POST",
         headers: {
           "Accept": "application/json"

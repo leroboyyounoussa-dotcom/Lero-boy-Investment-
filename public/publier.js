@@ -4,11 +4,44 @@
 const form = document.getElementById("publish-form");
 const message = document.getElementById("publish-message");
 const button = document.getElementById("publish-button");
+const categorySelect = document.getElementById("category");
 const year = document.getElementById("year");
 
 if (year) {
   year.textContent = new Date().getFullYear();
 }
+
+async function loadCategories() {
+  const response = await fetch("/api/products/categories", {
+    headers: {
+      "Accept": "application/json"
+    }
+  });
+  const result = await response.json();
+
+  if (!response.ok || !Array.isArray(result.categories)) {
+    throw new Error(
+      result.error || "Impossible de charger les catégories."
+    );
+  }
+
+  const knownCategories = new Set(
+    Array.from(categorySelect.options, (option) => option.value)
+  );
+
+  result.categories.forEach((category) => {
+    if (knownCategories.has(category.name)) return;
+
+    const option = document.createElement("option");
+    option.value = category.name;
+    option.textContent = category.name;
+    categorySelect.appendChild(option);
+  });
+}
+
+loadCategories().catch((error) => {
+  console.error("Erreur de chargement des catégories :", error);
+});
 
 function showMessage(text, success = false) {
   message.textContent = text;
