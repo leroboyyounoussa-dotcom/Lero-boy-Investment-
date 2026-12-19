@@ -66,6 +66,7 @@ form.addEventListener("submit", async (event) => {
         fullName,
         email,
         whatsapp,
+        phone: whatsapp,
         password
       })
     });
@@ -74,7 +75,7 @@ form.addEventListener("submit", async (event) => {
 
     if (!response.ok) {
       throw new Error(
-        result.message || "Impossible de créer ton compte."
+        result.error || result.message || "Impossible de créer ton compte."
       );
     }
 
@@ -86,7 +87,7 @@ form.addEventListener("submit", async (event) => {
     form.reset();
 
     setTimeout(() => {
-      window.location.href = "/connexion.html";
+      window.location.href = "/";
     }, 1500);
 
   } catch (error) {

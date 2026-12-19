@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Signalements | LERO BOY Investment</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .admin-container {
+      width: min(1200px, 94%);
+      margin: 35px auto;
+    }
+    .admin-heading,
+    .report-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .admin-heading { margin-bottom: 20px; }
+    .admin-panel {
+      overflow-x: auto;
+      padding: 18px;
+      border: 1px solid #333;
+      border-radius: 14px;
+      background: #1b1b1b;
+    }
+    .admin-table {
+      width: 100%;
+      min-width: 900px;
+      border-collapse: collapse;
+    }
+    .admin-table th,
+    .admin-table td {
+      padding: 12px;
+      border-bottom: 1px solid #333;
+      text-align: left;
+      vertical-align: top;
+    }
+    .admin-table th { color: #ff8a00; }
+    .report-reason { max-width: 280px; overflow-wrap: anywhere; }
+    .admin-button {
+      border: 0;
+      border-radius: 7px;
+      padding: 8px 11px;
+      cursor: pointer;
+      font-weight: bold;
+      background: #ff8a00;
+      color: #111;
+    }
+    .admin-button.danger { background: #b83232; color: white; }
+    .message { margin: 15px 0; color: #ffb347; }
+    .back-link { color: #ff8a00; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a class="logo" href="/">LERO BOY <span>Investment</span></a>
+      <a class="back-link" href="/admin-dashboard.html">← Administration</a>
+    </div>
+  </header>
+
+  <main class="admin-container">
+    <div class="admin-heading">
+      <div>
+        <h1>Signalements</h1>
+        <p>Examiner les signalements et gérer les comptes concernés.</p>
+      </div>
+      <button class="admin-button" id="refreshBtn" type="button">
+        Actualiser
+      </button>
+    </div>
+
+    <p id="message" class="message" role="status" aria-live="polite">
+      Chargement des signalements...
+    </p>
+
+    <section class="admin-panel">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Annonce / motif</th>
+            <th>Signalé par</th>
+            <th>Vendeur concerné</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="reportsTable">
+          <tr><td colspan="5">Chargement...</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/admin-reports.js" defer></script>
+</body>
+</html>
